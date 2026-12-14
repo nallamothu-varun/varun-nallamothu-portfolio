@@ -1,21 +1,22 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 
 import { FooterComponent } from './footer.component';
 
 describe('FooterComponent', () => {
-  let component: FooterComponent;
-  let fixture: ComponentFixture<FooterComponent>;
-
-  beforeEach(() => {
-    TestBed.configureTestingModule({
-      declarations: [FooterComponent]
-    });
-    fixture = TestBed.createComponent(FooterComponent);
-    component = fixture.componentInstance;
+  it('shows the current year in the copyright line', () => {
+    const fixture = TestBed.createComponent(FooterComponent);
     fixture.detectChanges();
+    const copyright = (fixture.nativeElement as HTMLElement).querySelector('.copyright');
+
+    expect(copyright?.textContent).toContain(String(new Date().getFullYear()));
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('opens external links safely', () => {
+    const fixture = TestBed.createComponent(FooterComponent);
+    fixture.detectChanges();
+    const external = (fixture.nativeElement as HTMLElement).querySelectorAll('a[target="_blank"]');
+
+    expect(external.length).toBeGreaterThan(0);
+    external.forEach((a) => expect(a.getAttribute('rel')).toContain('noopener'));
   });
 });

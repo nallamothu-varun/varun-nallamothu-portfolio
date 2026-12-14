@@ -26,6 +26,9 @@ jobs:
           cache: npm
 
       - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run test:ci
 
       # Project sites are served from /<repo-name>/, so the base href must match.
       - run: npm run build -- --base-href /varun-nallamothu-portfolio/

@@ -42,3 +42,6 @@ Thumbs.db
 
 # Production build output
 /dist
+
+# Source photos and drafts kept locally, not published
+/_originals
